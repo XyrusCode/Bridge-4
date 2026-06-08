@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge-4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── Top bar ── -->
+    <header class="topbar">
+      <span class="logo">Bridge<span class="accent">-4</span></span>
+      <div class="status-pill" id="statusPill">Offline</div>
+    </header>
+
+    <!-- ── Main layout ── -->
+    <main class="layout">
+
+      <!-- ── LEFT: Server controls ── -->
+      <aside class="panel panel-controls">
+        <h2 class="panel-title">Server</h2>
+
+        <label class="field-label">Share Folder
+          <div class="dir-row">
+            <input id="dirInput" type="text" class="input" placeholder="C:\Users\…" readonly />
+            <button class="btn btn-ghost" id="browseBtn">Browse</button>
+          </div>
+        </label>
+
+        <label class="field-label">Port
+          <input id="portInput" type="number" class="input" value="8765" min="1024" max="65535" />
+        </label>
+
+        <label class="field-label">Auth Token
+          <div class="dir-row">
+            <input id="tokenInput" type="password" class="input" placeholder="(leave blank to disable)" />
+            <button class="btn btn-ghost" id="genTokenBtn" title="Generate random token">⟳</button>
+          </div>
+        </label>
+
+        <div class="ctrl-row">
+          <button class="btn btn-primary" id="startBtn">Start</button>
+          <button class="btn btn-danger" id="stopBtn" disabled>Stop</button>
+        </div>
+
+        <div class="url-box" id="urlBox" hidden>
+          <span class="url-label">WebDAV URL</span>
+          <code id="urlText"></code>
+          <button class="btn btn-ghost btn-sm" id="copyUrlBtn">Copy</button>
+        </div>
+
+        <hr class="divider" />
+        <h2 class="panel-title">Local Files</h2>
+        <div class="breadcrumb" id="localBreadcrumb"></div>
+        <div class="file-list" id="localFiles">
+          <p class="hint">Start the server to browse files.</p>
+        </div>
+      </aside>
+
+      <!-- ── RIGHT: Peers + Remote browser ── -->
+      <section class="panel panel-peers">
+        <h2 class="panel-title">Network Peers
+          <span class="badge" id="peerCount">0</span>
+        </h2>
+        <ul class="peer-list" id="peerList">
+          <li class="hint">Scanning local network…</li>
+        </ul>
+
+        <hr class="divider" />
+        <h2 class="panel-title" id="remoteTitle">Remote Files</h2>
+        <div class="breadcrumb" id="remoteBreadcrumb"></div>
+        <div class="file-list" id="remoteFiles">
+          <p class="hint">Select a peer above to browse their files.</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Wails auto-injects its bridge; main.js accesses window.go + window.runtime -->
+  <script src="main.js" defer></script>
+</body>
+</html>

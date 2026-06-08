@@ -1,6 +1,8 @@
 # Build outputs
 bridge4.exe
 bridge4
+desktop/desktop.exe
+desktop/build/bin/
 *.aar
 *.apk
 
